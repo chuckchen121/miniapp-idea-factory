@@ -35,7 +35,7 @@
 
 预期地址（仓库名 `miniapp-idea-factory`）：
 
-- 总入口：https://chuckchen121.github.io/miniapp-idea-factory/
+- 总入口（带导航首页）：https://chuckchen121.github.io/miniapp-idea-factory/
 - 单日 Demo：https://chuckchen121.github.io/miniapp-idea-factory/demos/YYYY-MM-DD/
 - 历史单产品：`…/demos/YYYY-MM-DD/product-a/`
 
