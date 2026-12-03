@@ -184,7 +184,11 @@ async function loadManifest(siteRoot) {
   }
 }
 
-async function restorePreviousDemos(prevDir) {
+async function restorePreviousDemos(prevDir, { allowMerge }) {
+  if (!allowMerge) {
+    console.log('Skip merging previous site (clean publish)')
+    return {}
+  }
   if (isBuildAll()) {
     console.log('BUILD_ALL_DEMOS=1 — not merging previous site')
     return {}
@@ -557,10 +561,12 @@ async function main() {
   await rm(OUT, { recursive: true, force: true })
   await mkdir(OUT, { recursive: true })
 
-  const prevManifest = await restorePreviousDemos(prevDir)
+  const allDemos = await walkSourceDemos(PRODUCTS)
+  // 仓库里已无任何 demo 时视为主动清空，不合并历史站点
+  const allowMerge = allDemos.length > 0
+  const prevManifest = await restorePreviousDemos(prevDir, { allowMerge })
   const hasPrevious = await exists(path.join(OUT, 'demos'))
 
-  const allDemos = await walkSourceDemos(PRODUCTS)
   const toBuild = selectDemosToBuild(allDemos, { hasPrevious })
   console.log(
     `Source demos: ${allDemos.length}; rebuild now: ${toBuild.length}; siteBase=${siteBase}`,
