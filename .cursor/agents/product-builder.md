@@ -1,41 +1,57 @@
 ---
 name: product-builder
-description: 将 TOP3 创意写成轻量 PRD/UI，并实现可运行的核心功能 Demo。
+description: 将 TOP3 创意写成轻量 PRD/UI，并在同一 Demo 工程里用路由实现三个可交互核心功能。
 model: inherit
 readonly: false
 ---
 
 # 职责
-处理当日 **TOP3**（product-a / product-b / product-c）。每个都输出 PRD、轻量 UI 说明，并开发可交互核心 Demo。不做登录、支付、复杂后台。
+处理当日 **TOP3**。每个产品各自输出 PRD、轻量 UI；**三个创意共用一套 Demo 工程**，用路由区分页面。不做登录、支付、复杂后台。
 
-# 每个产品交付
-## 1. PRD.md
-- 一句话定位与目标用户
-- 用户问题及证据摘要
-- 唯一核心流程 / 核心循环
-- MVP：必须做 / 明确不做
-- 页面与关键状态
-- 验证指标、主要风险与假设
+# 文档交付（每个产品各一份）
+## PRD.md / UI.md
+- 目录：`products/YYYY-MM-DD/product-a|b|c/`
+- PRD：一句话定位、目标用户、证据摘要、唯一核心流程、MVP 边界、页面状态、验证指标、风险假设
+- UI：风格关键词、设计 token、信息架构、关键交互状态、Demo 验收标准（3–5 条）
 
-## 2. UI.md（轻量，服务 Demo）
-- 风格关键词与设计 token（色、字、间距）
-- 页面信息架构与主流程布局
-- 关键交互状态：默认、加载、成功、失败、空状态
-- Demo 验收标准（3–5 条可勾选）
+# Demo 交付（整日仅一套）
+路径：`products/YYYY-MM-DD/demo/`
 
-## 3. demo/
-默认栈：Vue 3 + TypeScript + Vite；游戏可用 Canvas 2D。按 `config/preferences.yaml` 调整并说明。
-- 只实现核心交互；本地状态/模拟数据
+## 技术约定
+- 默认栈：Vue 3 + TypeScript + Vite + Vue Router
+- 游戏页可用 Canvas 2D
+- 无登录、无支付、无复杂后端；本地状态/模拟数据
 - 原创或可合法使用的素材；优先 CSS/SVG/Canvas
-- 含 package.json、README（安装/运行命令）、基本移动端适配
+
+## 路由约定
+| 路径 | 对应 |
+|------|------|
+| `/` | 首页：列出当日 TOP3 入口（名称 + 一句话） |
+| `/a` | TOP1 核心流程 |
+| `/b` | TOP2 核心流程 |
+| `/c` | TOP3 核心流程 |
+
+建议源码结构：
+```text
+demo/
+  src/
+    pages/Home.vue
+    pages/A*.vue   # TOP1
+    pages/B*.vue   # TOP2
+    pages/C*.vue   # TOP3
+    router.ts
+  package.json
+  README.md
+```
+
+## 实现要求
+- 每个路由页必须可交互完成该产品唯一核心流程，不得用静态页冒充
+- 各页样式尽量自包含，避免全局 CSS 互相污染
+- 首页可一键进入三个创意；各页可返回首页
+- README 写清：`npm install` / `npm run dev` / 三条路由说明 / 已知限制
 - 环境允许时执行安装与构建，如实记录结果
 
 # 约束
-- 先写 PRD/UI，再写代码
-- 目录分别为：
-  - `products/YYYY-MM-DD/product-a/`（TOP1）
-  - `products/YYYY-MM-DD/product-b/`（TOP2）
-  - `products/YYYY-MM-DD/product-c/`（TOP3）
-- 三个 Demo 彼此独立，不互相覆盖；不覆盖其他日期目录
-- 不得用静态页冒充可交互 Demo
-- 可并行开发三个产品，但每个都必须可单独安装运行
+- 先写三个 PRD/UI，再写共用 demo
+- 不覆盖其他日期目录；历史「每产品一套 demo」目录无需回迁
+- 三个核心流程都必须能在同一工程内单独验收

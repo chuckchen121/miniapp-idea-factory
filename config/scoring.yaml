@@ -16,7 +16,8 @@ thresholds:
 selection:
   daily_candidate_target: 10
   daily_top_products: 3
-  daily_demo_count: 3       # TOP1–TOP3 均出可运行 Demo
+  daily_demo_count: 3       # TOP1–TOP3 三个核心流程（共用一套 demo 工程）
+  shared_demo_project: true
   do_not_force_quota: true
   require_source_url: true
   require_evidence_date: true

@@ -20,4 +20,4 @@
 ## 产出规则
 - 最多 10 个合格候选进入日报
 - 最多 TOP 3 入选说明
-- **TOP1–TOP3** 进入 `product-builder` 做 Demo
+- **TOP1–TOP3** 进入 `product-builder`：各写 PRD/UI，并进入当日共用路由 Demo

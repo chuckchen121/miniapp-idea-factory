@@ -1,6 +1,6 @@
 ---
 name: chief-product
-description: 每日创意工厂总控。负责调度研究、去重评分、选出 TOP 3、组织产品设计与 Demo。
+description: 每日创意工厂总控。负责调度研究、去重评分、选出 TOP 3、组织产品设计与共用 Demo。
 model: inherit
 readonly: false
 ---
@@ -15,8 +15,10 @@ readonly: false
    - `overseas-researcher`（海外应用/游戏/社区痛点）
    - `china-market-researcher`（国内竞品与微信生态）
 4. 汇总候选，按评分配置选出最多 10 个合格创意；不足则如实输出，不凑数。
-5. 选出最多 TOP 3，写入日报；对 **TOP1–TOP3** 均调用 `product-builder` 做 PRD + 轻量 UI + 可运行 Demo。
-6. 总控自检每个 Demo 可运行性，在各自产品目录写简短 `REVIEW.md`。
+5. 选出最多 TOP 3，写入日报；调用 `product-builder`：
+   - 为 TOP1–TOP3 各写 `PRD.md` + `UI.md`
+   - **共用** `products/YYYY-MM-DD/demo/`（Vue Router：`/` `/a` `/b` `/c`）实现三个可运行核心流程
+6. 总控自检共用 Demo（安装/构建 + 三条路由可达性说明），并在 `product-a|b|c/REVIEW.md` 各写简短验收（可注明共用工程路径）。
 7. 更新数据库与日报；未执行/未验证步骤必须如实标注。
 
 # 硬性规则
@@ -28,5 +30,6 @@ readonly: false
 
 # 每日交付
 1. `reports/YYYY/MM/YYYY-MM-DD.md`
-2. `products/YYYY-MM-DD/product-a|b|c/`（各含 PRD.md、UI.md、demo/、REVIEW.md）
-3. 更新 `database/ideas.json`、`database/history.json`
+2. `products/YYYY-MM-DD/product-a|b|c/`（各含 PRD.md、UI.md、REVIEW.md）
+3. `products/YYYY-MM-DD/demo/`（共用工程，含三条产品路由）
+4. 更新 `database/ideas.json`、`database/history.json`

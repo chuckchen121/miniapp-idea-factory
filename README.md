@@ -7,7 +7,7 @@
 1. 海外 + 国内并行研究（应用 / 游戏 / 痛点）。
 2. 产出最多 10 个有来源的候选（不足不凑数）。
 3. 按 `config/scoring.yaml` 评出最多 TOP 3。
-4. **TOP1–TOP3** 均生成 PRD、轻量 UI 与可运行核心 Demo。
+4. TOP1–TOP3 各写 PRD / UI；**共用一套 Demo 工程**，用路由 `/` `/a` `/b` `/c` 区分。
 5. 总控自检 Demo，保存日报与历史数据。
 
 ## Agent（4 个）
@@ -17,7 +17,7 @@
 | `chief-product` | 总控：去重、评分、调度、日报、自检 |
 | `overseas-researcher` | 海外应用 / 游戏 / 社区痛点 |
 | `china-market-researcher` | 国内竞品与微信生态 |
-| `product-builder` | TOP3：各出 PRD + UI + Demo |
+| `product-builder` | TOP3 文档 + 共用路由 Demo |
 
 ## 目录
 
@@ -25,7 +25,8 @@
 - `config/`：偏好、评分、信息源
 - `database/`：创意与运行历史
 - `reports/YYYY/MM/YYYY-MM-DD.md`：日报
-- `products/YYYY-MM-DD/product-a|b|c/`：TOP1–3（各含 `PRD.md`、`UI.md`、`demo/`、`REVIEW.md`）
+- `products/YYYY-MM-DD/product-a|b|c/`：各含 `PRD.md`、`UI.md`、`REVIEW.md`
+- `products/YYYY-MM-DD/demo/`：当日共用 Demo（Vue3 + Vue Router）
 
 ## 使用
 
@@ -35,7 +36,7 @@
 
 ### 推荐提示词
 
-请按 `.cursor/agents/chief-product.md` 执行一次完整每日流程：读全部 config、skills 与 database；调度 `overseas-researcher` 与 `china-market-researcher`；最多 10 候选、TOP 3；对 TOP1–TOP3 均调用 `product-builder` 产出可运行 Demo；写日报并更新数据库。未执行步骤如实标注。
+请按 `.cursor/agents/chief-product.md` 执行一次完整每日流程：读全部 config、skills 与 database；调度 `overseas-researcher` 与 `china-market-researcher`；最多 10 候选、TOP 3；调用 `product-builder` 为三个产品写 PRD/UI，并在 `products/当日/demo/` 用路由实现三个可运行核心流程；写日报并更新数据库。未执行步骤如实标注。
 
 ## 注意
 

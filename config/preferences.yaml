@@ -30,7 +30,8 @@ avoid:
 
 demo:
   interactive_mvp: true
-  daily_count: 3          # 每日 TOP1–TOP3 均做 Demo
+  daily_count: 3          # TOP1–TOP3 三个核心流程
+  shared_project: true    # 共用一套 demo 工程，路由 / /a /b /c
   backend: optional
   login: false
   payment: false
