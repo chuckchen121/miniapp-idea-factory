@@ -4,6 +4,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      build_all:
+        description: '构建全部历史 Demo（默认只构建当天）'
+        required: false
+        type: boolean
+        default: false
+      build_date:
+        description: '只构建指定日期 YYYY-MM-DD（可空=当天）'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -33,6 +44,9 @@ jobs:
         run: node scripts/build-pages.mjs
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
+          # 默认只构建当天；手动 Run workflow 时可勾选 build_all 或填 build_date
+          BUILD_ALL_DEMOS: ${{ github.event.inputs.build_all == 'true' && '1' || '0' }}
+          BUILD_DATE: ${{ github.event.inputs.build_date || '' }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

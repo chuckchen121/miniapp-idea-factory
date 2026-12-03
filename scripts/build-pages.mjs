@@ -5,6 +5,9 @@
  * 环境变量：
  *   GITHUB_REPOSITORY=owner/repo  → base 为 /repo/
  *   PAGES_BASE=/custom/           → 覆盖 base（需以 / 开头结尾）
+ *   BUILD_ALL_DEMOS=1             → 构建全部历史 demo（默认只构建当天）
+ *   BUILD_DATE=YYYY-MM-DD         → 只构建指定日期（含同日 -r2 等后缀目录）
+ * 说明：Pages 每次全量覆盖站点；默认只发布当天，历史 demo 不会保留在线上。
  */
 import { spawn } from 'node:child_process'
 import {
@@ -76,6 +79,60 @@ async function walkDemos(dir, acc = []) {
 
 function slugFromDemoDir(demoDir) {
   return path.relative(PRODUCTS, path.dirname(demoDir)).replace(/\\/g, '/')
+}
+
+/** 上海时区的当天日期 YYYY-MM-DD */
+function todayStamp() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+}
+
+function dateKeyFromSlug(slug) {
+  const m = String(slug).match(/^(\d{4}-\d{2}-\d{2})/)
+  return m ? m[1] : null
+}
+
+/**
+ * 默认只构建当天；当天没有则回退到「最近一天」有 demo 的目录，避免首页空白。
+ * BUILD_ALL_DEMOS=1 时构建全部。
+ */
+function selectDemos(demoDirs) {
+  const buildAll =
+    process.env.BUILD_ALL_DEMOS === '1' ||
+    process.env.BUILD_ALL_DEMOS === 'true'
+  if (buildAll) {
+    console.log('Select mode: ALL demos')
+    return demoDirs
+  }
+
+  const wanted = process.env.BUILD_DATE || todayStamp()
+  const withSlug = demoDirs.map((dir) => ({
+    dir,
+    slug: slugFromDemoDir(dir),
+    date: dateKeyFromSlug(slugFromDemoDir(dir)),
+  }))
+
+  const todayMatched = withSlug.filter((x) => x.date === wanted)
+  if (todayMatched.length) {
+    console.log(`Select mode: date=${wanted} (${todayMatched.length} demo(s))`)
+    return todayMatched.map((x) => x.dir)
+  }
+
+  const dates = [...new Set(withSlug.map((x) => x.date).filter(Boolean))].sort()
+  const latest = dates[dates.length - 1]
+  if (!latest) {
+    console.log(`Select mode: date=${wanted} — no demos found`)
+    return []
+  }
+  const fallback = withSlug.filter((x) => x.date === latest)
+  console.log(
+    `Select mode: date=${wanted} empty → fallback latest=${latest} (${fallback.length} demo(s))`,
+  )
+  return fallback.map((x) => x.dir)
 }
 
 async function readMeta(demoDir, slug) {
@@ -383,8 +440,11 @@ async function main() {
   await rm(OUT, { recursive: true, force: true })
   await mkdir(OUT, { recursive: true })
 
-  const demos = await walkDemos(PRODUCTS)
-  console.log(`Found ${demos.length} demo(s). siteBase=${siteBase}`)
+  const allDemos = await walkDemos(PRODUCTS)
+  const demos = selectDemos(allDemos)
+  console.log(
+    `Discovered ${allDemos.length} demo(s), building ${demos.length}. siteBase=${siteBase}`,
+  )
 
   const items = []
   for (const demoDir of demos) {
