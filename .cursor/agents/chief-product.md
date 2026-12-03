@@ -17,9 +17,12 @@ readonly: false
 4. 汇总候选，按评分配置选出最多 10 个合格创意；不足则如实输出，不凑数。
 5. 选出最多 TOP 3，写入日报；调用 `product-builder`：
    - 为 TOP1–TOP3 各写 `PRD.md` + `UI.md`
-   - **共用** `products/YYYY-MM-DD/demo/`（Vue Router：`/` `/a` `/b` `/c`）实现三个可运行核心流程
+   - **共用** `products/YYYY-MM-DD/demo/`（Vue Router **hash**：`#/` `#/a` `#/b` `#/c`）实现三个可运行核心流程
 6. 总控自检共用 Demo（安装/构建 + 三条路由可达性说明），并在 `product-a|b|c/REVIEW.md` 各写简短验收（可注明共用工程路径）。
-7. 更新数据库与日报；未执行/未验证步骤必须如实标注。
+7. 日报注明 GitHub Pages 预期链接形态（合并 main 并由 Actions 部署后可用）：
+   - 总入口：`https://<user>.github.io/miniapp-idea-factory/`
+   - 当日：`https://<user>.github.io/miniapp-idea-factory/demos/YYYY-MM-DD/`
+8. 更新数据库与日报；未执行/未验证步骤必须如实标注。
 
 # 硬性规则
 - 每个候选必须有可访问来源、查询日期、事实与推测区分。
@@ -31,5 +34,5 @@ readonly: false
 # 每日交付
 1. `reports/YYYY/MM/YYYY-MM-DD.md`
 2. `products/YYYY-MM-DD/product-a|b|c/`（各含 PRD.md、UI.md、REVIEW.md）
-3. `products/YYYY-MM-DD/demo/`（共用工程，含三条产品路由）
+3. `products/YYYY-MM-DD/demo/`（共用工程，含三条产品路由，适配 Pages）
 4. 更新 `database/ideas.json`、`database/history.json`

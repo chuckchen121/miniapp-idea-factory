@@ -31,8 +31,12 @@ avoid:
 demo:
   interactive_mvp: true
   daily_count: 3          # TOP1–TOP3 三个核心流程
-  shared_project: true    # 共用一套 demo 工程，路由 / /a /b /c
+  shared_project: true    # 共用一套 demo 工程
+  router: hash            # createWebHashHistory，适配 GitHub Pages
+  pages:
+    enabled: true
+    # 部署后总入口：https://<user>.github.io/miniapp-idea-factory/
   backend: optional
   login: false
   payment: false
-  deployment: local
+  deployment: github_pages

@@ -19,17 +19,19 @@ readonly: false
 
 ## 技术约定
 - 默认栈：Vue 3 + TypeScript + Vite + Vue Router
+- **路由模式：`createWebHashHistory()`**（适配 GitHub Pages，避免刷新 404）
+- **`vite.config` 必须支持** `base: process.env.VITE_BASE || '/'`（Pages 构建脚本会注入）
 - 游戏页可用 Canvas 2D
 - 无登录、无支付、无复杂后端；本地状态/模拟数据
 - 原创或可合法使用的素材；优先 CSS/SVG/Canvas
 
-## 路由约定
+## 路由约定（hash）
 | 路径 | 对应 |
 |------|------|
-| `/` | 首页：列出当日 TOP3 入口（名称 + 一句话） |
-| `/a` | TOP1 核心流程 |
-| `/b` | TOP2 核心流程 |
-| `/c` | TOP3 核心流程 |
+| `#/` | 首页：列出当日 TOP3 入口（名称 + 一句话） |
+| `#/a` | TOP1 核心流程 |
+| `#/b` | TOP2 核心流程 |
+| `#/c` | TOP3 核心流程 |
 
 建议源码结构：
 ```text
@@ -39,7 +41,8 @@ demo/
     pages/A*.vue   # TOP1
     pages/B*.vue   # TOP2
     pages/C*.vue   # TOP3
-    router.ts
+    router.ts      # createWebHashHistory()
+  vite.config.ts   # base: process.env.VITE_BASE || '/'
   package.json
   README.md
 ```
@@ -48,7 +51,7 @@ demo/
 - 每个路由页必须可交互完成该产品唯一核心流程，不得用静态页冒充
 - 各页样式尽量自包含，避免全局 CSS 互相污染
 - 首页可一键进入三个创意；各页可返回首页
-- README 写清：`npm install` / `npm run dev` / 三条路由说明 / 已知限制
+- README 写清：本地 `npm install` / `npm run dev`、hash 路由说明、Pages 预览说明、已知限制
 - 环境允许时执行安装与构建，如实记录结果
 
 # 约束
