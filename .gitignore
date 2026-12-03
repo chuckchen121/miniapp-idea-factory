@@ -1,6 +1,8 @@
 node_modules/
 dist/
 site-dist/
+previous-site/
+previous-artifact/
 .env
 .env.*
 !.env.example

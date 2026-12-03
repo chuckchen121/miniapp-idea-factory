@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 /**
- * 扫描 products 下的 demo，构建到 site-dist/demos/<slug>/，并生成带导航的 GitHub Pages 首页。
+ * 增量构建 GitHub Pages：
+ * - 默认只重新构建「当天」demo（加快 CI）
+ * - 从 PREV_SITE_DIR 合并历史 demo（线上保留旧项目）
+ * - 重新生成带导航的首页（包含历史 + 当天）
+ *
  * 用法：node scripts/build-pages.mjs
  * 环境变量：
- *   GITHUB_REPOSITORY=owner/repo  → base 为 /repo/
- *   PAGES_BASE=/custom/           → 覆盖 base（需以 / 开头结尾）
- *   BUILD_ALL_DEMOS=1             → 构建全部历史 demo（默认只构建当天）
- *   BUILD_DATE=YYYY-MM-DD         → 只构建指定日期（含同日 -r2 等后缀目录）
- * 说明：Pages 每次全量覆盖站点；默认只发布当天，历史 demo 不会保留在线上。
+ *   GITHUB_REPOSITORY=owner/repo
+ *   PAGES_BASE=/custom/
+ *   PREV_SITE_DIR=./previous-site   → 上次已发布站点根目录（含 demos/）
+ *   BUILD_ALL_DEMOS=1               → 忽略增量，从源码全量重建
+ *   BUILD_DATE=YYYY-MM-DD           → 只构建指定日期
  */
 import { spawn } from 'node:child_process'
 import {
@@ -26,6 +30,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const PRODUCTS = path.join(ROOT, 'products')
 const OUT = path.join(ROOT, 'site-dist')
+const MANIFEST_NAME = 'demos-manifest.json'
 
 const TITLE_ALIASES = {
   'shop-card-demo': '铺子名片',
@@ -51,6 +56,12 @@ function repoMeta() {
   }
 }
 
+function isBuildAll() {
+  return (
+    process.env.BUILD_ALL_DEMOS === '1' || process.env.BUILD_ALL_DEMOS === 'true'
+  )
+}
+
 async function exists(p) {
   try {
     await stat(p)
@@ -60,7 +71,7 @@ async function exists(p) {
   }
 }
 
-async function walkDemos(dir, acc = []) {
+async function walkSourceDemos(dir, acc = []) {
   if (!(await exists(dir))) return acc
   const entries = await readdir(dir, { withFileTypes: true })
   for (const ent of entries) {
@@ -72,7 +83,7 @@ async function walkDemos(dir, acc = []) {
       if (await exists(pkg)) acc.push(full)
       continue
     }
-    await walkDemos(full, acc)
+    await walkSourceDemos(full, acc)
   }
   return acc
 }
@@ -81,7 +92,6 @@ function slugFromDemoDir(demoDir) {
   return path.relative(PRODUCTS, path.dirname(demoDir)).replace(/\\/g, '/')
 }
 
-/** 上海时区的当天日期 YYYY-MM-DD */
 function todayStamp() {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Shanghai',
@@ -96,16 +106,10 @@ function dateKeyFromSlug(slug) {
   return m ? m[1] : null
 }
 
-/**
- * 默认只构建当天；当天没有则回退到「最近一天」有 demo 的目录，避免首页空白。
- * BUILD_ALL_DEMOS=1 时构建全部。
- */
-function selectDemos(demoDirs) {
-  const buildAll =
-    process.env.BUILD_ALL_DEMOS === '1' ||
-    process.env.BUILD_ALL_DEMOS === 'true'
-  if (buildAll) {
-    console.log('Select mode: ALL demos')
+/** 只选择需要重新 npm build 的源码 demo */
+function selectDemosToBuild(demoDirs, { hasPrevious }) {
+  if (isBuildAll()) {
+    console.log('Build mode: ALL from source')
     return demoDirs
   }
 
@@ -116,23 +120,89 @@ function selectDemos(demoDirs) {
     date: dateKeyFromSlug(slugFromDemoDir(dir)),
   }))
 
-  const todayMatched = withSlug.filter((x) => x.date === wanted)
-  if (todayMatched.length) {
-    console.log(`Select mode: date=${wanted} (${todayMatched.length} demo(s))`)
-    return todayMatched.map((x) => x.dir)
+  const matched = withSlug.filter((x) => x.date === wanted)
+  if (matched.length) {
+    console.log(`Build mode: incremental date=${wanted} (${matched.length} demo(s))`)
+    return matched.map((x) => x.dir)
   }
 
+  if (hasPrevious) {
+    console.log(
+      `Build mode: date=${wanted} empty — skip rebuild, keep previous demos only`,
+    )
+    return []
+  }
+
+  // 首次部署且当天没有：回退最近一天，避免空站
   const dates = [...new Set(withSlug.map((x) => x.date).filter(Boolean))].sort()
   const latest = dates[dates.length - 1]
   if (!latest) {
-    console.log(`Select mode: date=${wanted} — no demos found`)
+    console.log(`Build mode: no demos in repo`)
     return []
   }
   const fallback = withSlug.filter((x) => x.date === latest)
   console.log(
-    `Select mode: date=${wanted} empty → fallback latest=${latest} (${fallback.length} demo(s))`,
+    `Build mode: first deploy fallback latest=${latest} (${fallback.length} demo(s))`,
   )
   return fallback.map((x) => x.dir)
+}
+
+async function findSiteRoot(dir) {
+  if (!dir || !(await exists(dir))) return null
+  if (await exists(path.join(dir, 'demos'))) return dir
+  const entries = await readdir(dir, { withFileTypes: true })
+  for (const ent of entries) {
+    if (!ent.isDirectory()) continue
+    const nested = path.join(dir, ent.name)
+    if (await exists(path.join(nested, 'demos'))) return nested
+  }
+  // deep search once
+  async function deep(d, depth) {
+    if (depth > 3) return null
+    if (await exists(path.join(d, 'demos'))) return d
+    const kids = await readdir(d, { withFileTypes: true }).catch(() => [])
+    for (const k of kids) {
+      if (!k.isDirectory()) continue
+      const hit = await deep(path.join(d, k.name), depth + 1)
+      if (hit) return hit
+    }
+    return null
+  }
+  return deep(dir, 0)
+}
+
+async function loadManifest(siteRoot) {
+  if (!siteRoot) return {}
+  const p = path.join(siteRoot, MANIFEST_NAME)
+  if (!(await exists(p))) return {}
+  try {
+    const data = JSON.parse(await readFile(p, 'utf8'))
+    const items = Array.isArray(data.items) ? data.items : []
+    return Object.fromEntries(items.map((i) => [i.slug, i]))
+  } catch {
+    return {}
+  }
+}
+
+async function restorePreviousDemos(prevDir) {
+  if (isBuildAll()) {
+    console.log('BUILD_ALL_DEMOS=1 — not merging previous site')
+    return {}
+  }
+  const root = await findSiteRoot(prevDir)
+  if (!root) {
+    console.log('No previous site to merge')
+    return {}
+  }
+  const prevDemos = path.join(root, 'demos')
+  if (!(await exists(prevDemos))) {
+    console.log('Previous site has no demos/')
+    return {}
+  }
+  console.log(`Merging previous demos from ${root}`)
+  await mkdir(path.join(OUT, 'demos'), { recursive: true })
+  await cp(prevDemos, path.join(OUT, 'demos'), { recursive: true })
+  return loadManifest(root)
 }
 
 async function readMeta(demoDir, slug) {
@@ -226,6 +296,62 @@ async function buildOne(demoDir, siteBase, slug) {
   }
 }
 
+/** 收集 site-dist/demos 下所有已部署 slug */
+async function walkDeployedSlugs(demosRoot, prefix = '', acc = []) {
+  if (!(await exists(demosRoot))) return acc
+  const indexPath = path.join(demosRoot, 'index.html')
+  // 叶子：当前目录就是一个 demo（有 index.html，且不再要求更深）
+  // slug 可能是 2026-12-03 或 2026-12-03/product-a
+  const entries = await readdir(demosRoot, { withFileTypes: true })
+  const subdirs = entries.filter((e) => e.isDirectory())
+  if (await exists(indexPath)) {
+    // 若还有子目录也继续扫；自身若有 prefix 则记为 slug
+    if (prefix) acc.push(prefix.replace(/\\/g, '/'))
+  }
+  for (const ent of subdirs) {
+    const next = prefix ? `${prefix}/${ent.name}` : ent.name
+    await walkDeployedSlugs(path.join(demosRoot, ent.name), next, acc)
+  }
+  return acc
+}
+
+async function collectCatalog(siteBase, builtItems, prevManifest) {
+  const demosRoot = path.join(OUT, 'demos')
+  const slugs = [...new Set(await walkDeployedSlugs(demosRoot))].sort()
+  const map = { ...prevManifest }
+  for (const item of builtItems) map[item.slug] = item
+
+  const items = []
+  for (const slug of slugs) {
+    if (map[slug]) {
+      items.push({
+        ...map[slug],
+        slug,
+        href: `${siteBase}demos/${slug}/`,
+      })
+      continue
+    }
+    let title = slug
+    try {
+      const html = await readFile(path.join(demosRoot, slug, 'index.html'), 'utf8')
+      const m = html.match(/<title>([^<]+)<\/title>/i)
+      if (m) title = m[1].trim()
+    } catch {
+      /* ignore */
+    }
+    if (TITLE_ALIASES[title]) title = TITLE_ALIASES[title]
+    const dateMatch = slug.match(/^(\d{4}-\d{2}-\d{2}(?:-r\d+)?)/)
+    items.push({
+      slug,
+      title,
+      blurb: '历史 Demo（未重新构建）',
+      dateLabel: dateMatch ? dateMatch[1] : slug,
+      href: `${siteBase}demos/${slug}/`,
+    })
+  }
+  return items
+}
+
 function renderIndex(siteBase, items, github) {
   const sorted = [...items].sort((a, b) => b.slug.localeCompare(a.slug))
   const cards = sorted
@@ -244,7 +370,7 @@ function renderIndex(siteBase, items, github) {
     .join('\n')
 
   const navLinks = sorted
-    .slice(0, 6)
+    .slice(0, 8)
     .map((i) => `<a href="${i.href}">${escapeHtml(i.title)}</a>`)
     .join('')
 
@@ -281,7 +407,6 @@ function renderIndex(siteBase, items, github) {
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-
     .topnav {
       position: sticky; top: 0; z-index: 20;
       backdrop-filter: blur(10px);
@@ -301,7 +426,6 @@ function renderIndex(siteBase, items, github) {
     .topnav nav { display: flex; gap: .9rem; flex-wrap: wrap; align-items: center; }
     .topnav nav a { color: var(--muted); font-size: .95rem; }
     .topnav nav a:hover { color: var(--accent); }
-
     main { max-width: 56rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
     .hero {
       padding: 1.5rem 0 2rem;
@@ -316,14 +440,9 @@ function renderIndex(siteBase, items, github) {
       margin: 0 0 .75rem;
     }
     .hero p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin: 0; max-width: 38rem; }
-
     section { margin-bottom: 2.75rem; scroll-margin-top: 4.5rem; }
-    section h2 {
-      font-size: 1.25rem; margin: 0 0 1rem;
-      letter-spacing: -0.02em;
-    }
+    section h2 { font-size: 1.25rem; margin: 0 0 1rem; letter-spacing: -0.02em; }
     section .lead { color: var(--muted); margin: -.4rem 0 1.25rem; line-height: 1.6; }
-
     .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
     .card {
       background: var(--card);
@@ -347,7 +466,6 @@ function renderIndex(siteBase, items, github) {
       text-decoration: none;
     }
     .btn:hover { background: #ffe0cc; text-decoration: none; }
-
     .about {
       background: var(--card);
       border: 1px solid var(--line);
@@ -363,7 +481,6 @@ function renderIndex(siteBase, items, github) {
       font-size: .85rem;
     }
     .quick a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
     .empty {
       border: 1px dashed var(--line); border-radius: 14px;
       padding: 1.25rem; color: var(--muted);
@@ -385,24 +502,21 @@ function renderIndex(siteBase, items, github) {
       </nav>
     </div>
   </header>
-
   <main>
     <section class="hero" id="top">
       <p class="eyebrow">每日创意工厂 · GitHub Pages</p>
       <h1>把值得做的小程序灵感，做成能点的 Demo</h1>
       <p>研究国内外热门应用/游戏，筛出适合个人开发者的微信小程序与小游戏方向，并在这里直接预览核心交互。</p>
     </section>
-
     <section id="demos">
       <h2>Demo 导航</h2>
-      <p class="lead">按日期归档的可交互预览。后续每日 TOP3 会落在同一工程的 hash 路由里。</p>
+      <p class="lead">历史 Demo 会保留；CI 默认只增量构建当天，加快发布。</p>
       ${
         sorted.length
           ? `<div class="grid">${cards}</div>`
           : '<p class="empty">暂无已构建的 Demo。</p>'
       }
     </section>
-
     <section id="about">
       <h2>关于本站</h2>
       <div class="about">
@@ -417,9 +531,8 @@ function renderIndex(siteBase, items, github) {
       </div>
     </section>
   </main>
-
   <footer>
-    站点 base：<code>${escapeHtml(siteBase)}</code> · 由 <code>scripts/build-pages.mjs</code> 自动生成
+    站点 base：<code>${escapeHtml(siteBase)}</code> · 增量构建由 <code>scripts/build-pages.mjs</code> 生成
   </footer>
 </body>
 </html>
@@ -437,25 +550,40 @@ function escapeHtml(s) {
 async function main() {
   const siteBase = repoBase()
   const github = repoMeta()
+  const prevDir = process.env.PREV_SITE_DIR
+    ? path.resolve(process.env.PREV_SITE_DIR)
+    : null
+
   await rm(OUT, { recursive: true, force: true })
   await mkdir(OUT, { recursive: true })
 
-  const allDemos = await walkDemos(PRODUCTS)
-  const demos = selectDemos(allDemos)
+  const prevManifest = await restorePreviousDemos(prevDir)
+  const hasPrevious = await exists(path.join(OUT, 'demos'))
+
+  const allDemos = await walkSourceDemos(PRODUCTS)
+  const toBuild = selectDemosToBuild(allDemos, { hasPrevious })
   console.log(
-    `Discovered ${allDemos.length} demo(s), building ${demos.length}. siteBase=${siteBase}`,
+    `Source demos: ${allDemos.length}; rebuild now: ${toBuild.length}; siteBase=${siteBase}`,
   )
 
-  const items = []
-  for (const demoDir of demos) {
+  const builtItems = []
+  for (const demoDir of toBuild) {
     const slug = slugFromDemoDir(demoDir)
-    items.push(await buildOne(demoDir, siteBase, slug))
+    builtItems.push(await buildOne(demoDir, siteBase, slug))
   }
 
-  await writeFile(path.join(OUT, 'index.html'), renderIndex(siteBase, items, github), 'utf8')
+  const catalog = await collectCatalog(siteBase, builtItems, prevManifest)
+  await writeFile(
+    path.join(OUT, MANIFEST_NAME),
+    JSON.stringify({ schema_version: 1, items: catalog }, null, 2),
+    'utf8',
+  )
+  await writeFile(path.join(OUT, 'index.html'), renderIndex(siteBase, catalog, github), 'utf8')
   await writeFile(path.join(OUT, '.nojekyll'), '', 'utf8')
+
   console.log(`\nDone. Output: ${OUT}`)
-  for (const i of items) console.log(`  - ${i.title} → ${i.href}`)
+  console.log(`Catalog: ${catalog.length} demo(s); rebuilt: ${builtItems.length}`)
+  for (const i of catalog) console.log(`  - ${i.title} → ${i.href}`)
 }
 
 main().catch((err) => {

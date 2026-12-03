@@ -28,7 +28,7 @@
 - `reports/YYYY/MM/YYYY-MM-DD.md`：日报
 - `products/YYYY-MM-DD/product-a|b|c/`：各含 `PRD.md`、`UI.md`、`REVIEW.md`
 - `products/YYYY-MM-DD/demo/`：当日共用 Demo（Vue3 + hash Router）
-- `scripts/build-pages.mjs`：默认只构建**当天** demo → GitHub Pages
+- `scripts/build-pages.mjs`：增量构建当天 + 合并历史站点 → GitHub Pages
 - `.github/workflows/pages.yml`：推送 `main` 自动部署
 
 ## GitHub Pages
@@ -39,8 +39,12 @@
 - 单日 Demo：https://chuckchen121.github.io/miniapp-idea-factory/demos/YYYY-MM-DD/
 - 历史单产品：`…/demos/YYYY-MM-DD/product-a/`
 
-**构建范围（默认）**：只构建上海时区「当天」的 demo（含同日 `YYYY-MM-DD-r2` 等）。昨天及更早的**跳过**。  
-注意：Pages 每次部署是全量覆盖，默认策略下线上主要保留当天产物；若当天还没有 demo，会回退构建「最近一天」。
+**增量策略（默认）**  
+- 只**重新构建**上海时区「当天」的 demo（加快 CI）  
+- 从上次 Pages 产物 / cache **合并保留**历史 demo  
+- 首页导航列出历史 + 当天  
+
+需要时可手动「从源码全量重建」。
 
 ### 首次启用
 
@@ -51,13 +55,15 @@
 本地预览构建：
 
 ```bash
-node scripts/build-pages.mjs                 # 只构建当天
-BUILD_DATE=2026-12-03 node scripts/build-pages.mjs   # 指定日期
-BUILD_ALL_DEMOS=1 node scripts/build-pages.mjs       # 全部历史
+# 增量：只构建当天，并合并 previous-site 里的历史
+PREV_SITE_DIR=./previous-site node scripts/build-pages.mjs
+
+BUILD_DATE=2026-12-03 PREV_SITE_DIR=./previous-site node scripts/build-pages.mjs
+BUILD_ALL_DEMOS=1 node scripts/build-pages.mjs   # 全量重建（不依赖历史产物）
 # 产物在 site-dist/（已 gitignore）
 ```
 
-手动全量发布：Actions → Deploy GitHub Pages → Run workflow → 勾选「构建全部历史 Demo」。
+手动全量：Actions → Deploy GitHub Pages → Run workflow → 勾选「从源码全量重建全部 Demo」。
 
 ## 使用
 

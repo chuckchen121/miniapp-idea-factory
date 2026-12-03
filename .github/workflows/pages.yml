@@ -6,18 +6,19 @@ on:
   workflow_dispatch:
     inputs:
       build_all:
-        description: '构建全部历史 Demo（默认只构建当天）'
+        description: '从源码全量重建全部 Demo（默认：增量只构建当天 + 合并历史）'
         required: false
         type: boolean
         default: false
       build_date:
-        description: '只构建指定日期 YYYY-MM-DD（可空=当天）'
+        description: '增量构建指定日期 YYYY-MM-DD（可空=当天）'
         required: false
         type: string
         default: ''
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -40,13 +41,75 @@ jobs:
           cache-dependency-path: |
             products/**/demo/package-lock.json
 
-      - name: Build demos site
+      - name: Restore previous site cache
+        uses: actions/cache/restore@v4
+        with:
+          path: previous-site
+          key: pages-site-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            pages-site-${{ runner.os }}-
+
+      - name: Download previous Pages artifact
+        uses: dawidd6/action-download-artifact@v6
+        continue-on-error: true
+        with:
+          name: github-pages
+          workflow: pages.yml
+          workflow_conclusion: success
+          path: previous-artifact
+          search_artifacts: true
+          if_no_artifact_found: warn
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Unpack previous site
+        run: |
+          set -euo pipefail
+          mkdir -p previous-site
+          if [ -d previous-artifact ] && [ "$(ls -A previous-artifact 2>/dev/null || true)" ]; then
+            tmp="$(mktemp -d)"
+            if [ -f previous-artifact/artifact.tar ]; then
+              tar -xf previous-artifact/artifact.tar -C "$tmp"
+            elif ls previous-artifact/*.tar >/dev/null 2>&1; then
+              tar -xf previous-artifact/*.tar -C "$tmp"
+            else
+              cp -a previous-artifact/. "$tmp"/
+            fi
+            # 找到含 demos/ 的根
+            root="$tmp"
+            if [ ! -d "$tmp/demos" ]; then
+              found="$(find "$tmp" -type d -name demos 2>/dev/null | head -n 1 || true)"
+              if [ -n "${found:-}" ]; then
+                root="$(dirname "$found")"
+              fi
+            fi
+            rm -rf previous-site
+            mkdir -p previous-site
+            cp -a "$root"/. previous-site/
+            echo "Unpacked previous site:"
+            find previous-site/demos -maxdepth 3 -type f -name index.html 2>/dev/null | head -n 50 || true
+          else
+            echo "No previous artifact; will use cache if present"
+            ls -la previous-site || true
+          fi
+
+      - name: Build demos site (incremental)
         run: node scripts/build-pages.mjs
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
-          # 默认只构建当天；手动 Run workflow 时可勾选 build_all 或填 build_date
+          PREV_SITE_DIR: ${{ github.workspace }}/previous-site
           BUILD_ALL_DEMOS: ${{ github.event.inputs.build_all == 'true' && '1' || '0' }}
           BUILD_DATE: ${{ github.event.inputs.build_date || '' }}
+
+      - name: Prepare cache payload
+        run: |
+          rm -rf previous-site
+          cp -a site-dist previous-site
+
+      - name: Save site cache
+        uses: actions/cache/save@v4
+        with:
+          path: previous-site
+          key: pages-site-${{ runner.os }}-${{ github.sha }}-${{ github.run_attempt }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
