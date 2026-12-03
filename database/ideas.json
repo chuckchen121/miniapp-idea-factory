@@ -123,6 +123,106 @@
       "sources": [
         "https://appgoat.ai/tools/top-charts/google-play/us/games-puzzle"
       ]
+    },
+    {
+      "id": "2026-12-03-r2-baker",
+      "date": "2026-12-03",
+      "run": "r2",
+      "title": "面团配比换模",
+      "fingerprint": "local-baker-percent-pan",
+      "rank": 1,
+      "score": 66,
+      "tier": "observe",
+      "demo": true,
+      "path": "products/2026-12-03-r2/product-a/",
+      "mechanism": "baker percent plus circular pan area rescale, local only",
+      "sources": [
+        "https://yorinote.app/cn/calculator",
+        "https://appid.gqmg.com/mp/PHRDKxXgj8Nh",
+        "https://developers.weixin.qq.com/miniprogram/product/material/"
+      ]
+    },
+    {
+      "id": "2026-12-03-r2-region-token",
+      "date": "2026-12-03",
+      "run": "r2",
+      "title": "色区单子",
+      "fingerprint": "open-region-token-placement",
+      "rank": 2,
+      "score": 64,
+      "tier": "reserve",
+      "demo": false,
+      "path": "products/2026-12-03-r2/product-b.md",
+      "mechanism": "open colored regions, one token per row column region, no lives",
+      "sources": [
+        "https://play.google.com/store/apps/details?id=com.oakever.meowdoku&hl=en_US",
+        "https://queensgrid.com/zh"
+      ]
+    },
+    {
+      "id": "2026-12-03-r2-ring-gap",
+      "date": "2026-12-03",
+      "run": "r2",
+      "title": "公平缺口环",
+      "fingerprint": "fair-ring-gap-untangle",
+      "rank": 3,
+      "score": 60,
+      "tier": "reserve",
+      "demo": false,
+      "path": "products/2026-12-03-r2/product-c.md",
+      "mechanism": "rotate gap rings to untangle, hint without bombs or item gates",
+      "sources": [
+        "https://play.google.com/store/apps/details?id=com.nebula.rotaterings&hl=en",
+        "https://appid.gqmg.com/mp/haUmob2ljjV0"
+      ]
+    },
+    {
+      "id": "2026-12-03-r2-paper-cut",
+      "date": "2026-12-03",
+      "run": "r2",
+      "title": "折页窗花",
+      "fingerprint": "fold-symmetry-paper-cut",
+      "rank": 4,
+      "score": 60,
+      "tier": "reserve",
+      "demo": false,
+      "path": null,
+      "mechanism": "paint one folded quadrant, mirror to a paper-cut image",
+      "sources": [
+        "https://developers.weixin.qq.com/miniprogram/product/material/"
+      ]
+    },
+    {
+      "id": "2026-12-03-r2-switch-trail",
+      "date": "2026-12-03",
+      "run": "r2",
+      "title": "双迹交替通路",
+      "fingerprint": "switch-trail-cross-only",
+      "rank": 5,
+      "score": 58,
+      "tier": "reserve",
+      "demo": false,
+      "path": null,
+      "mechanism": "two tokens alternate; own trail blocks self and can be crossed by the other",
+      "sources": [
+        "https://store.steampowered.com/app/5073710/Inkturn/"
+      ]
+    },
+    {
+      "id": "2026-12-03-r2-skip-rate",
+      "date": "2026-12-03",
+      "run": "r2",
+      "title": "跳过不计完成率",
+      "fingerprint": "skip-neutral-consistency-rate",
+      "rank": 6,
+      "score": 58,
+      "tier": "reserve",
+      "demo": false,
+      "path": null,
+      "mechanism": "done or skip or empty; skip excluded from consistency, no streak",
+      "sources": [
+        "https://news.ycombinator.com/item?id=50631103"
+      ]
     }
   ]
 }

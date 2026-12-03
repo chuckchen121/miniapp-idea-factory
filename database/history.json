@@ -23,6 +23,33 @@
         "product-builder",
         "chief-product"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "run": "r2",
+      "status": "completed_with_gaps",
+      "candidates": 6,
+      "top3": [
+        "2026-12-03-r2-baker",
+        "2026-12-03-r2-region-token",
+        "2026-12-03-r2-ring-gap"
+      ],
+      "demo_id": "2026-12-03-r2-baker",
+      "report": "reports/2026/12/2026-12-03-r2.md",
+      "note": "canonical 2026-12-03 report and demo already existed; this run did not overwrite them",
+      "gaps": [
+        "physical_device_not_tested",
+        "wechat_devtools_not_run",
+        "wechat_miniprogram_port_not_done",
+        "forced_quota_not_filled_to_10",
+        "no_priority_tier_candidate"
+      ],
+      "agents": [
+        "overseas-researcher",
+        "china-market-researcher",
+        "product-builder",
+        "chief-product"
+      ]
     }
   ],
   "seen_fingerprints": [
@@ -33,6 +60,12 @@
     "personal-medicine-expiry-reminder",
     "local-week-view-three-tasks",
     "local-couch-volleyball-arcade",
-    "tidy-sort-no-forced-ads"
+    "tidy-sort-no-forced-ads",
+    "local-baker-percent-pan",
+    "open-region-token-placement",
+    "fair-ring-gap-untangle",
+    "fold-symmetry-paper-cut",
+    "switch-trail-cross-only",
+    "skip-neutral-consistency-rate"
   ]
 }
