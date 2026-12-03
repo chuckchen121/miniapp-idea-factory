@@ -36,10 +36,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
+          # 不启用 npm cache：清空产物后可能没有 package-lock，cache-dependency-path 会报错
           node-version: '22'
-          cache: npm
-          cache-dependency-path: |
-            products/**/demo/package-lock.json
 
       - name: Restore previous site cache
         uses: actions/cache/restore@v4
