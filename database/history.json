@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "date": "2026-12-03",
+      "status": "completed_with_gaps",
+      "candidates": 8,
+      "top3": [
+        "2026-12-03-shop-card",
+        "2026-12-03-ot-comp-ledger",
+        "2026-12-03-fuel-log"
+      ],
+      "demo_id": "2026-12-03-shop-card",
+      "report": "reports/2026/12/2026-12-03.md",
+      "gaps": [
+        "browser_manual_qa_not_run",
+        "wechat_miniprogram_port_not_done",
+        "forced_quota_not_filled_to_10"
+      ],
+      "agents": [
+        "overseas-researcher",
+        "china-market-researcher",
+        "product-builder",
+        "chief-product"
+      ]
+    }
+  ],
+  "seen_fingerprints": [
+    "pixel-storefront-share-card",
+    "overtime-comp-time-local-ledger",
+    "fuel-economy-local-log",
+    "minesweeper-hp-budget-grid",
+    "personal-medicine-expiry-reminder",
+    "local-week-view-three-tasks",
+    "local-couch-volleyball-arcade",
+    "tidy-sort-no-forced-ads"
+  ]
+}

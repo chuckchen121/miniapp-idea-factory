@@ -1,0 +1,30 @@
+weights:
+  overseas_validation: 15
+  china_competition_opportunity: 20
+  user_pain_strength: 15
+  wechat_ecosystem_fit: 20
+  differentiation: 10
+  individual_development_feasibility: 15
+  social_spread_potential: 5
+  monetization_potential: 0
+
+thresholds:
+  priority: 75
+  observe: 65
+  reserve: 55
+
+selection:
+  daily_candidate_target: 10
+  daily_top_products: 3
+  daily_demo_count: 1       # 仅 TOP1 出可运行 Demo
+  do_not_force_quota: true
+  require_source_url: true
+  require_evidence_date: true
+  require_original_design: true
+  require_miniapp_feasibility: true
+
+scoring_scale:
+  min: 0
+  max: 5
+  formula: "sum(score / 5 * weight)"
+  development_feasibility_direction: "higher_is_easier"

@@ -1,0 +1,37 @@
+developer:
+  type: individual
+  budget_rmb: 1000-5000
+  daily_available_hours: 2-3
+
+target:
+  primary: wechat_mini_program
+  secondary: wechat_mini_game
+  other_allowed:
+    - lightweight_web_app
+  primary_market: China
+
+# 先收窄方向，避免候选过于发散；稳定后再扩展
+interests:
+  - casual_games
+  - life_efficiency
+  - creative_tools
+
+preferred_stack:
+  - Vue3
+  - TypeScript
+  - Vite
+  - Canvas2D
+
+avoid:
+  - expensive_cloud_services
+  - complex_backend
+  - heavy_3d_engine
+  - high_content_production_cost
+
+demo:
+  interactive_mvp: true
+  daily_count: 1          # 每日只做 TOP1 Demo
+  backend: optional
+  login: false
+  payment: false
+  deployment: local

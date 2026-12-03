@@ -1,0 +1,59 @@
+research_windows:
+  recent_days: [7, 30]
+  evergreen: true
+
+sources:
+  overseas_games:
+    - name: Steam
+      url: https://store.steampowered.com/
+      type: discovery
+    - name: itch.io
+      url: https://itch.io/
+      type: discovery
+    - name: Google Play Games
+      url: https://play.google.com/store/games
+      type: charts
+  overseas_apps:
+    - name: Product Hunt
+      url: https://www.producthunt.com/
+      type: launches
+    - name: Hacker News
+      url: https://news.ycombinator.com/
+      type: community
+  communities:
+    - name: Reddit
+      url: https://www.reddit.com/
+      type: community
+  china:
+    - name: 微信开放社区
+      url: https://developers.weixin.qq.com/community/develop/mixflow
+      type: official
+    - name: 微信小程序文档（运营/类目）
+      url: https://developers.weixin.qq.com/miniprogram/dev/framework/
+      type: official
+    - name: TapTap
+      url: https://www.taptap.cn/
+      type: games
+    - name: 抖音开放平台（小游戏）
+      url: https://developer.open-douyin.com/
+      type: games
+    - name: Bilibili
+      url: https://www.bilibili.com/
+      type: community
+    - name: 小红书
+      url: https://www.xiaohongshu.com/
+      type: community
+    - name: V2EX
+      url: https://www.v2ex.com/
+      type: community
+    - name: 即刻
+      url: https://web.okjike.com/
+      type: community
+
+rules:
+  - "优先使用原始来源和官方数据"
+  - "每个候选至少提供一个可访问来源"
+  - "热门程度必须注明指标和时间"
+  - "搜索结果数量不能代表市场规模"
+  - "来源不可访问时标记并寻找替代证据"
+  - "国内平台政策以官方最新规则为准"
