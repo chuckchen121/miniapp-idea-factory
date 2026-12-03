@@ -30,7 +30,7 @@ avoid:
 
 demo:
   interactive_mvp: true
-  daily_count: 1          # 每日只做 TOP1 Demo
+  daily_count: 3          # 每日 TOP1–TOP3 均做 Demo
   backend: optional
   login: false
   payment: false

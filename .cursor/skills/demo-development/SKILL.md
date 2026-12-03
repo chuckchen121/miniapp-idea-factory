@@ -1,7 +1,7 @@
 # Demo Development Skill
 
 ## 原则
-Demo 只验证 TOP1 的一个核心假设，不是完整商业产品。每日默认 **1 个** Demo。
+Demo 只验证各自产品的一个核心假设，不是完整商业产品。每日默认 **3 个** Demo（TOP1–TOP3）。
 
 ## 开发步骤
 1. 阅读 PRD.md 和 UI.md。
