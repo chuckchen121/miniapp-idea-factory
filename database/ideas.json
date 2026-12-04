@@ -135,6 +135,77 @@
         "https://bigwords.page/",
         "https://news.ycombinator.com/item?id=49994443"
       ]
+    },
+    {
+      "id": "2026-12-04-seam-overlay",
+      "date": "2026-12-04",
+      "title": "裁片缝份贴条",
+      "fingerprint": "per-edge-seam-allowance-overlay",
+      "rank": 1,
+      "score": 78,
+      "tier": "priority",
+      "demo": true,
+      "demo_route": "#/a",
+      "path": "products/2026-12-04/product-a/",
+      "demo_project": "products/2026-12-04/demo/",
+      "mechanism": "hand-drawn straight piece with per-edge seam offset, net line plus cut line and a same-scale 10cm ruler",
+      "sources": [
+        "https://www.reddit.com/r/BitchEatingCrafters/comments/1vv9ccs/where_is_the_seam_allowance/",
+        "https://calculatorlib.com/zh/sewing-seam-allowance-calculator",
+        "https://sewgrader.com/zh/"
+      ]
+    },
+    {
+      "id": "2026-12-04-priority-clock",
+      "date": "2026-12-04",
+      "title": "今日份量钟",
+      "fingerprint": "mutual-exclusion-priority-chess-clock",
+      "rank": 2,
+      "score": 73,
+      "tier": "observe",
+      "demo": true,
+      "demo_route": "#/b",
+      "path": "products/2026-12-04/product-b/",
+      "demo_project": "products/2026-12-04/demo/",
+      "mechanism": "mutually exclusive daily role budgets on one ring, foreground only, kick out when a budget hits zero",
+      "sources": [
+        "https://news.ycombinator.com/item?id=49528506",
+        "https://owntime.app"
+      ]
+    },
+    {
+      "id": "2026-12-04-rhythm-grid",
+      "date": "2026-12-04",
+      "title": "锁格再生鼓",
+      "fingerprint": "locked-cell-rhythm-regenerate",
+      "rank": 3,
+      "score": 59,
+      "tier": "reserve",
+      "demo": true,
+      "demo_route": "#/c",
+      "path": "products/2026-12-04/product-c/",
+      "demo_project": "products/2026-12-04/demo/",
+      "mechanism": "16-step 3-voice grid where locked cells stay and unlocked cells regenerate",
+      "sources": [
+        "https://www.producthunt.com/leaderboard/daily/2026/11/29",
+        "https://tomidi.org/zh/drum-pattern-generator"
+      ]
+    },
+    {
+      "id": "2026-12-04-giant-row",
+      "date": "2026-12-04",
+      "title": "巨字当前行",
+      "fingerprint": "giant-current-row-pattern-follower",
+      "rank": 4,
+      "score": 59,
+      "tier": "reserve",
+      "demo": false,
+      "path": null,
+      "mechanism": "fullscreen single current knitting row with a few counters, no pattern library",
+      "sources": [
+        "https://www.reddit.com/r/knitting/comments/1wtlgdd/how_do_you_keep_your_place_when_you_knit_from_a/",
+        "https://cromu.app/zh/"
+      ]
     }
   ]
 }

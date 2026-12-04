@@ -32,6 +32,35 @@
         "product-builder",
         "chief-product"
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "status": "completed_with_gaps",
+      "candidates": 4,
+      "eliminated": ["local-waveform-pause-preview-trim"],
+      "top3": [
+        "2026-12-04-seam-overlay",
+        "2026-12-04-priority-clock",
+        "2026-12-04-rhythm-grid"
+      ],
+      "demo_project": "products/2026-12-04/demo/",
+      "demo_routes": ["#/", "#/a", "#/b", "#/c"],
+      "report": "reports/2026/12/2026-12-04.md",
+      "pages_url": "https://chuckchen121.github.io/miniapp-idea-factory/demos/2026-12-04/",
+      "gaps": [
+        "physical_mobile_device_not_tested",
+        "wechat_devtools_not_run",
+        "wechat_miniprogram_port_not_done",
+        "print_ruler_not_measured_on_paper",
+        "audio_not_confirmed_by_ear",
+        "forced_quota_not_filled_to_10",
+        "top3_includes_observe_and_reserve"
+      ],
+      "agents": [
+        "overseas-researcher",
+        "china-market-researcher",
+        "chief-product"
+      ]
     }
   ],
   "seen_fingerprints": [
@@ -42,6 +71,11 @@
     "grid-origami-fold-tactics",
     "retro-3d-chinese-wordart",
     "daily-solar-calendar-polyomino",
-    "url-param-fullscreen-sign"
+    "url-param-fullscreen-sign",
+    "per-edge-seam-allowance-overlay",
+    "mutual-exclusion-priority-chess-clock",
+    "locked-cell-rhythm-regenerate",
+    "giant-current-row-pattern-follower",
+    "local-waveform-pause-preview-trim"
   ]
 }
