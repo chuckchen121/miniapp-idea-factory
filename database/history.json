@@ -61,6 +61,41 @@
         "china-market-researcher",
         "chief-product"
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "status": "completed_with_gaps",
+      "candidates": 3,
+      "eliminated": [
+        "bedtime-caffeine-decay-curve",
+        "row-shift-edge-discard",
+        "daily-real-data-venn-drag"
+      ],
+      "top3": [
+        "2026-12-05-digit-next",
+        "2026-12-05-term-slide",
+        "2026-12-05-gear-ratio"
+      ],
+      "demo_project": "products/2026-12-05/demo/",
+      "demo_routes": ["#/", "#/a", "#/b", "#/c"],
+      "report": "reports/2026/12/2026-12-05.md",
+      "pages_url": "https://chuckchen121.github.io/miniapp-idea-factory/demos/2026-12-05/",
+      "gaps": [
+        "physical_mobile_device_not_tested",
+        "wechat_devtools_not_run",
+        "wechat_miniprogram_port_not_done",
+        "alarm_chime_not_heard",
+        "term_slide_levels_2_and_3_not_clicked",
+        "gear_formula_dom_not_scraped",
+        "local_pages_build_had_no_previous_site",
+        "forced_quota_not_filled_to_10",
+        "top3_all_reserve"
+      ],
+      "agents": [
+        "overseas-researcher",
+        "china-market-researcher",
+        "chief-product"
+      ]
     }
   ],
   "seen_fingerprints": [
@@ -76,6 +111,12 @@
     "mutual-exclusion-priority-chess-clock",
     "locked-cell-rhythm-regenerate",
     "giant-current-row-pattern-follower",
-    "local-waveform-pause-preview-trim"
+    "local-waveform-pause-preview-trim",
+    "digit-string-sets-next-alarm",
+    "first-illegal-term-slide",
+    "compound-gear-ratio-sheet",
+    "bedtime-caffeine-decay-curve",
+    "row-shift-edge-discard",
+    "daily-real-data-venn-drag"
   ]
 }

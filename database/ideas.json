@@ -206,6 +206,60 @@
         "https://www.reddit.com/r/knitting/comments/1wtlgdd/how_do_you_keep_your_place_when_you_knit_from_a/",
         "https://cromu.app/zh/"
       ]
+    },
+    {
+      "id": "2026-12-05-digit-next",
+      "date": "2026-12-05",
+      "title": "三位下一次",
+      "fingerprint": "digit-string-sets-next-alarm",
+      "rank": 1,
+      "score": 59,
+      "tier": "reserve",
+      "demo": true,
+      "demo_route": "#/a",
+      "path": "products/2026-12-05/product-a/",
+      "demo_project": "products/2026-12-05/demo/",
+      "mechanism": "three digits mean the next morning H:MM, four digits mean the next 24-hour time, operators stay arithmetic",
+      "sources": [
+        "https://www.producthunt.com/leaderboard/daily/2026/11/30",
+        "https://www.producthunt.com/products/6-30"
+      ]
+    },
+    {
+      "id": "2026-12-05-term-slide",
+      "date": "2026-12-05",
+      "title": "错一步移项",
+      "fingerprint": "first-illegal-term-slide",
+      "rank": 2,
+      "score": 58,
+      "tier": "reserve",
+      "demo": true,
+      "demo_route": "#/b",
+      "path": "products/2026-12-05/product-b/",
+      "demo_project": "products/2026-12-05/demo/",
+      "mechanism": "move one constant across an equation so its sign flips, and reveal a single legal term only after the first illegal move",
+      "sources": [
+        "https://news.ycombinator.com/item?id=50669673",
+        "https://activities.graspablemath.com/tutorial/GraspableExpressions"
+      ]
+    },
+    {
+      "id": "2026-12-05-gear-ratio",
+      "date": "2026-12-05",
+      "title": "齿比对照",
+      "fingerprint": "compound-gear-ratio-sheet",
+      "rank": 3,
+      "score": 58,
+      "tier": "reserve",
+      "demo": true,
+      "demo_route": "#/c",
+      "path": "products/2026-12-05/product-c/",
+      "demo_project": "products/2026-12-05/demo/",
+      "mechanism": "one compound gear stage with the ratio formula always visible and an explicit fast or slow verdict",
+      "sources": [
+        "https://news.ycombinator.com/item?id=50511718",
+        "https://lastcomplication.com/"
+      ]
     }
   ]
 }
