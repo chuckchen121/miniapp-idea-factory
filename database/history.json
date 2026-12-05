@@ -96,6 +96,43 @@
         "china-market-researcher",
         "chief-product"
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "status": "completed_with_gaps",
+      "candidates": 3,
+      "eliminated": [
+        "utterance-first-flower-meaning-bloom",
+        "loudness-matched-octave-checked-pitch-range",
+        "two-track-phase-error-nudge",
+        "local-text-diff-one-screen"
+      ],
+      "top3": [
+        "2026-12-06-ribbon-loop",
+        "2026-12-06-ear-rate",
+        "2026-12-06-gap-tap"
+      ],
+      "demo_project": "products/2026-12-06/demo/",
+      "demo_routes": ["#/", "#/a", "#/b", "#/c"],
+      "report": "reports/2026/12/2026-12-06.md",
+      "pages_url": "https://chuckchen121.github.io/miniapp-idea-factory/demos/2026-12-06/",
+      "gaps": [
+        "physical_mobile_device_not_tested",
+        "wechat_devtools_not_run",
+        "wechat_miniprogram_port_not_done",
+        "ear_not_confirmed_by_listening",
+        "ear_wrong_guess_not_clicked_in_browser",
+        "gap_only_one_shot_in_browser",
+        "slant_miss_cases_only_in_self_check",
+        "local_pages_build_had_no_previous_site",
+        "forced_quota_not_filled_to_10",
+        "top3_includes_observe_and_reserve"
+      ],
+      "agents": [
+        "overseas-researcher",
+        "china-market-researcher",
+        "chief-product"
+      ]
     }
   ],
   "seen_fingerprints": [
@@ -117,6 +154,13 @@
     "compound-gear-ratio-sheet",
     "bedtime-caffeine-decay-curve",
     "row-shift-edge-discard",
-    "daily-real-data-venn-drag"
+    "daily-real-data-venn-drag",
+    "box-net-closed-ribbon-loop",
+    "hidden-rate-tolerance-ear-match",
+    "fixed-lane-rotating-gap-tap",
+    "utterance-first-flower-meaning-bloom",
+    "loudness-matched-octave-checked-pitch-range",
+    "two-track-phase-error-nudge",
+    "local-text-diff-one-screen"
   ]
 }

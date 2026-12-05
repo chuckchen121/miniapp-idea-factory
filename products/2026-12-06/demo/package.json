@@ -1,0 +1,24 @@
+{
+  "name": "miniapp-demo-2026-12-06",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "2026-12-06 TOP3 创意共用 Demo：盒面这一圈 · 听完再拧 · 只等这一缝",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "node --experimental-strip-types scripts/self-check.ts"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vue-tsc": "^2.2.0"
+  }
+}

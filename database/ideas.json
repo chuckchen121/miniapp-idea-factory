@@ -260,6 +260,62 @@
         "https://news.ycombinator.com/item?id=50511718",
         "https://lastcomplication.com/"
       ]
+    },
+    {
+      "id": "2026-12-06-ribbon-loop",
+      "date": "2026-12-06",
+      "title": "盒面这一圈",
+      "fingerprint": "box-net-closed-ribbon-loop",
+      "rank": 1,
+      "score": 65,
+      "tier": "observe",
+      "demo": true,
+      "demo_route": "#/a",
+      "path": "products/2026-12-06/product-a/",
+      "demo_project": "products/2026-12-06/demo/",
+      "mechanism": "one closed ribbon loop on a box net, with the cross-wrap length shown only as a sum of the narrow and long loops",
+      "sources": [
+        "https://news.ycombinator.com/item?id=50627625",
+        "https://ribbonarchitect.com",
+        "https://www.yijiansuan.com/c/life/gift-ribbon"
+      ]
+    },
+    {
+      "id": "2026-12-06-ear-rate",
+      "date": "2026-12-06",
+      "title": "听完再拧",
+      "fingerprint": "hidden-rate-tolerance-ear-match",
+      "rank": 2,
+      "score": 61,
+      "tier": "reserve",
+      "demo": true,
+      "demo_route": "#/b",
+      "path": "products/2026-12-06/product-b/",
+      "demo_project": "products/2026-12-06/demo/",
+      "mechanism": "match a hidden wobble rate by ear, reveal hertz only after submit, and pass within 0.6 Hz or 12 percent",
+      "sources": [
+        "https://news.ycombinator.com/item?id=50623232",
+        "https://swarkentin.github.io/synth-patch-hero/",
+        "https://www.synth.cool/challenges"
+      ]
+    },
+    {
+      "id": "2026-12-06-gap-tap",
+      "date": "2026-12-06",
+      "title": "只等这一缝",
+      "fingerprint": "fixed-lane-rotating-gap-tap",
+      "rank": 3,
+      "score": 59,
+      "tier": "reserve",
+      "demo": true,
+      "demo_route": "#/c",
+      "path": "products/2026-12-06/product-c/",
+      "demo_project": "products/2026-12-06/demo/",
+      "mechanism": "the ball only travels one fixed lane, and a rotating gap is judged two steps after the tap",
+      "sources": [
+        "https://news.ycombinator.com/item?id=50693207",
+        "https://www.cyracle.com/zh/games/cricket-champ/"
+      ]
     }
   ]
 }
