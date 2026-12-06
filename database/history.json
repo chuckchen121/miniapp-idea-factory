@@ -133,6 +133,40 @@
         "china-market-researcher",
         "chief-product"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "status": "completed_with_gaps",
+      "candidates": 3,
+      "eliminated": [
+        "night-cluster-transit-trip-card",
+        "place-disk-bright-chain-exit"
+      ],
+      "top3": [
+        "2026-12-07-shot-name",
+        "2026-12-07-support-snap",
+        "2026-12-07-three-facts"
+      ],
+      "demo_project": "products/2026-12-07/demo/",
+      "demo_routes": ["#/", "#/a", "#/b", "#/c"],
+      "report": "reports/2026/12/2026-12-07.md",
+      "pages_url": "https://chuckchen121.github.io/miniapp-idea-factory/demos/2026-12-07/",
+      "gaps": [
+        "physical_mobile_device_not_tested",
+        "wechat_devtools_not_run",
+        "wechat_miniprogram_port_not_done",
+        "shot_stage_was_one_click_not_a_held_drag",
+        "facts_browser_clock_was_utc_dec_6",
+        "local_pages_build_had_no_previous_site",
+        "forced_quota_not_filled_to_10",
+        "top3_includes_observe_and_reserve",
+        "no_priority_candidate"
+      ],
+      "agents": [
+        "overseas-researcher",
+        "china-market-researcher",
+        "chief-product"
+      ]
     }
   ],
   "seen_fingerprints": [
@@ -161,6 +195,11 @@
     "utterance-first-flower-meaning-bloom",
     "loudness-matched-octave-checked-pitch-range",
     "two-track-phase-error-nudge",
-    "local-text-diff-one-screen"
+    "local-text-diff-one-screen",
+    "drag-camera-names-shot-size",
+    "player-chosen-support-snap",
+    "due-person-three-fact-card",
+    "night-cluster-transit-trip-card",
+    "place-disk-bright-chain-exit"
   ]
 }

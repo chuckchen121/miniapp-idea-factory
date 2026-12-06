@@ -316,6 +316,60 @@
         "https://news.ycombinator.com/item?id=50693207",
         "https://www.cyracle.com/zh/games/cricket-champ/"
       ]
+    },
+    {
+      "id": "2026-12-07-shot-name",
+      "date": "2026-12-07",
+      "title": "拖机位命名",
+      "fingerprint": "drag-camera-names-shot-size",
+      "rank": 1,
+      "score": 70,
+      "tier": "observe",
+      "demo": true,
+      "demo_route": "#/a",
+      "path": "products/2026-12-07/product-a/",
+      "demo_project": "products/2026-12-07/demo/",
+      "mechanism": "drag a top-down camera and name the shot from distance and height, with one intent word",
+      "sources": [
+        "https://news.ycombinator.com/item?id=50734761",
+        "https://scene.p10node.org/en"
+      ]
+    },
+    {
+      "id": "2026-12-07-support-snap",
+      "date": "2026-12-07",
+      "title": "自选支撑拼",
+      "fingerprint": "player-chosen-support-snap",
+      "rank": 2,
+      "score": 67,
+      "tier": "observe",
+      "demo": true,
+      "demo_route": "#/b",
+      "path": "products/2026-12-07/product-b/",
+      "demo_project": "products/2026-12-07/demo/",
+      "mechanism": "the player picks the next piece, and it snaps only when the cell below is already filled",
+      "sources": [
+        "https://store.steampowered.com/app/4414620/Book_Nook/",
+        "https://steamcommunity.com/app/4414620/negativereviews/?browsefilter=trendmonth"
+      ]
+    },
+    {
+      "id": "2026-12-07-three-facts",
+      "date": "2026-12-07",
+      "title": "见面前三条",
+      "fingerprint": "due-person-three-fact-card",
+      "rank": 3,
+      "score": 61,
+      "tier": "reserve",
+      "demo": true,
+      "demo_route": "#/c",
+      "path": "products/2026-12-07/product-c/",
+      "demo_project": "products/2026-12-07/demo/",
+      "mechanism": "three self-written facts per person, shown only when the next date is within seven days",
+      "sources": [
+        "https://www.producthunt.com/leaderboard/daily/2026/12/4",
+        "https://www.producthunt.com/products/deeta"
+      ]
     }
   ]
 }
