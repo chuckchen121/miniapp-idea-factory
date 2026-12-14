@@ -167,6 +167,44 @@
         "china-market-researcher",
         "chief-product"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "status": "completed_with_gaps",
+      "candidates": 5,
+      "eliminated": [
+        "hex-orbit-card-terraform",
+        "rope-end-into-hole"
+      ],
+      "top3": [
+        "2026-12-14-both-traits",
+        "2026-12-14-tempo-undo",
+        "2026-12-14-duplicate-hold"
+      ],
+      "demo_project": "products/2026-12-14/demo/",
+      "demo_routes": ["#/", "#/a", "#/b", "#/c"],
+      "report": "reports/2026/12/2026-12-14.md",
+      "pages_url": "https://chuckchen121.github.io/miniapp-idea-factory/demos/2026-12-14/",
+      "gaps": [
+        "physical_mobile_device_not_tested",
+        "wechat_devtools_not_run",
+        "wechat_miniprogram_port_not_done",
+        "traits_browser_placed_one_tile",
+        "guest_advanced_with_skip_not_playback_clock",
+        "audio_not_confirmed_by_ear",
+        "hold_boundary_not_waited_on_clock",
+        "ledger_refresh_not_clicked",
+        "local_pages_build_had_no_previous_site",
+        "forced_quota_not_filled_to_10",
+        "top3_includes_observe_and_reserve",
+        "no_priority_candidate",
+        "dec_8_to_13_not_backfilled"
+      ],
+      "agents": [
+        "overseas-researcher",
+        "china-market-researcher",
+        "chief-product"
+      ]
     }
   ],
   "seen_fingerprints": [
@@ -200,6 +238,13 @@
     "player-chosen-support-snap",
     "due-person-three-fact-card",
     "night-cluster-transit-trip-card",
-    "place-disk-bright-chain-exit"
+    "place-disk-bright-chain-exit",
+    "both-traits-or-bounce",
+    "tempo-locked-take-undo",
+    "same-amount-two-minute-hold",
+    "three-offered-slots-no-calendar",
+    "fraction-mark-on-tape",
+    "hex-orbit-card-terraform",
+    "rope-end-into-hole"
   ]
 }

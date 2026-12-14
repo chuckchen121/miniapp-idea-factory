@@ -370,6 +370,94 @@
         "https://www.producthunt.com/leaderboard/daily/2026/12/4",
         "https://www.producthunt.com/products/deeta"
       ]
+    },
+    {
+      "id": "2026-12-14-both-traits",
+      "date": "2026-12-14",
+      "title": "两处都对",
+      "fingerprint": "both-traits-or-bounce",
+      "rank": 1,
+      "score": 67,
+      "tier": "observe",
+      "demo": true,
+      "demo_route": "#/a",
+      "path": "products/2026-12-14/product-a/",
+      "demo_project": "products/2026-12-14/demo/",
+      "mechanism": "a tile enters a case only when hue and notch count both match, and the player picks the empty slot",
+      "sources": [
+        "https://store.steampowered.com/app/5061290/Roll_for_Order_Sort_Every_Set/",
+        "https://steamcommunity.com/app/5061290?l=english"
+      ]
+    },
+    {
+      "id": "2026-12-14-tempo-undo",
+      "date": "2026-12-14",
+      "title": "留下这一版",
+      "fingerprint": "tempo-locked-take-undo",
+      "rank": 2,
+      "score": 62,
+      "tier": "reserve",
+      "demo": true,
+      "demo_route": "#/b",
+      "path": "products/2026-12-14/product-b/",
+      "demo_project": "products/2026-12-14/demo/",
+      "mechanism": "randomize replaces the loop but not the tempo, one undo restores the previous take, and the guest voice on bar eight can be kept or dropped",
+      "sources": [
+        "https://news.ycombinator.com/item?id=50877124",
+        "https://technomachina.surge.sh/"
+      ]
+    },
+    {
+      "id": "2026-12-14-duplicate-hold",
+      "date": "2026-12-14",
+      "title": "重复先停",
+      "fingerprint": "same-amount-two-minute-hold",
+      "rank": 3,
+      "score": 57,
+      "tier": "reserve",
+      "demo": true,
+      "demo_route": "#/c",
+      "path": "products/2026-12-14/product-c/",
+      "demo_project": "products/2026-12-14/demo/",
+      "mechanism": "two taps record an integer yuan in or out, and the same direction plus amount within 120 seconds waits for drop or confirm",
+      "sources": [
+        "https://www.producthunt.com/leaderboard/daily/2026/12/12",
+        "https://www.producthunt.com/products/pocket-clear-2?launch=pocket-clear-4",
+        "https://suishouji.com/"
+      ]
+    },
+    {
+      "id": "2026-12-14-three-slots",
+      "date": "2026-12-14",
+      "title": "三格约时",
+      "fingerprint": "three-offered-slots-no-calendar",
+      "rank": 4,
+      "score": 57,
+      "tier": "reserve",
+      "demo": false,
+      "path": null,
+      "mechanism": "offer a few times in chat without showing a calendar; named WeChat tools already collect free time",
+      "sources": [
+        "https://www.hunted.space/product/wenya",
+        "https://meta.appinn.net/t/topic/87625",
+        "https://alignengine.com/"
+      ]
+    },
+    {
+      "id": "2026-12-14-tape-mark",
+      "date": "2026-12-14",
+      "title": "刻度落点",
+      "fingerprint": "fraction-mark-on-tape",
+      "rank": 5,
+      "score": 56,
+      "tier": "reserve",
+      "demo": false,
+      "path": null,
+      "mechanism": "show a fraction as a mark on a tape instead of a keypad result",
+      "sources": [
+        "https://www.producthunt.com/products/fraction-calculator-inch-cm/launches/fraction-calculator-inch-cm",
+        "https://tapepal.app/tools/tape-reader"
+      ]
     }
   ]
 }
